@@ -1,0 +1,73 @@
+:root {
+  --bg: #ffffff;
+  --fg: #16202a;
+  --muted: #6b7684;
+  --line: #e6eaee;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f1;
+  --new: #c0392b;
+  --warn-bg: #fdf0ed;
+  --warn-fg: #a33225;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171c21;
+    --fg: #e8edf2;
+    --muted: #93a1ae;
+    --line: #28313a;
+    --accent: #2dd4bf;
+    --accent-soft: #14312e;
+    --new: #f87171;
+    --warn-bg: #3a1f1c;
+    --warn-fg: #fca5a5;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 380px;
+  max-height: 560px;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--fg);
+}
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 11px; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: var(--bg); z-index: 2;
+}
+.brand { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.bar-actions { display: flex; gap: 4px; }
+.icon-btn {
+  background: none; border: 1px solid transparent; color: var(--muted);
+  width: 26px; height: 26px; border-radius: 6px; cursor: pointer;
+  font-size: 14px; line-height: 1;
+}
+.icon-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.icon-btn:disabled { opacity: .45; cursor: default; }
+.status {
+  padding: 7px 11px; font-size: 11.5px; color: var(--muted);
+  border-bottom: 1px solid var(--line); background: var(--bg);
+}
+.status.err { background: var(--warn-bg); color: var(--warn-fg); }
+.list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.list li { border-bottom: 1px solid var(--line); }
+.list a {
+  display: block; padding: 9px 11px; text-decoration: none; color: inherit;
+}
+.list a:hover { background: var(--accent-soft); }
+.t { font-weight: 600; line-height: 1.45; margin-bottom: 3px; }
+.d { color: var(--muted); font-size: 11.5px; line-height: 1.5;
+     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meta { display: flex; align-items: center; gap: 6px; margin-top: 4px;
+        font-size: 10.5px; color: var(--muted); }
+.tag-new {
+  background: var(--new); color: #fff; border-radius: 4px;
+  padding: 1px 5px; font-size: 9.5px; font-weight: 700;
+}
+.empty { padding: 26px 14px; text-align: center; color: var(--muted); line-height: 1.7; }
+.foot { padding: 8px 11px; border-top: 1px solid var(--line); text-align: center; }
+.foot a { color: var(--accent); text-decoration: none; font-size: 11.5px; font-weight: 600; }

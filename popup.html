@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رادار مستقل</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="20" height="20">
+      <span>رادار مستقل</span>
+    </div>
+    <div class="bar-actions">
+      <button id="refresh" class="icon-btn" title="تحديث الآن">↻</button>
+      <button id="settings" class="icon-btn" title="الإعدادات">⚙</button>
+    </div>
+  </header>
+
+  <div id="status" class="status">جارٍ التحميل…</div>
+
+  <ul id="list" class="list"></ul>
+
+  <footer class="foot">
+    <a id="openMostaql" href="#">تصفّح المشاريع على مستقل ↗</a>
+  </footer>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
